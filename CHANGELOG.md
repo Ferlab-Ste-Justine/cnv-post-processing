@@ -3,19 +3,13 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased
+## v2.0.0 - 2026-11-30
+
+Family-level CNV post-processing: per-family merge and collapse (or a DRAGEN joint-called VCF), missing genotypes filled from each sample's own DRAGEN segments, a carrier-based PASS filter, proband-centric VEP annotation, slivar mode-of-inheritance and parent-of-origin tags, and Exomiser on the proband or family VCF. Standalone samples keep a per-sample VEP + Exomiser route.
 
 ### `Added`
 
 - [#15](https://github.com/Ferlab-Ste-Justine/cnv-post-processing/pull/15) BIOINFO-251: a pipeline-level stub test, `tests/stub.nf.test`: every route (the test profile's proband route, `DRAGEN_JOINT` family and standalone sample; a family without a proband filled from depth; the edge-case families, with the segment fill and with the depth fill; `--download_cache`) runs under `-stub`, checked by how many tasks each process ran, the versions report and the published file names. Every local module had a stub, but nothing ran them together
-
-### `Fixed`
-
-- [#15](https://github.com/Ferlab-Ste-Justine/cnv-post-processing/pull/15) BIOINFO-251: a `-stub` run no longer stops before slivar: the `FORMAT/CN` and PED-against-VCF checks, which read the family VCF's header, are skipped under `-stub`, where that VCF is a stub's empty file. `EXOMISER`'s stub now names its reports from `--output-filename`, as the real run does (`<familyId>.<proband>.exomiser.*` on a proband VCF), instead of always `<meta.id>.exomiser.*`
-
-## v2.0.0 - 2026-11-13
-
-Family-level CNV post-processing: per-family merge and collapse (or a DRAGEN joint-called VCF), missing genotypes filled from each sample's own DRAGEN segments, a carrier-based PASS filter, proband-centric VEP annotation, slivar mode-of-inheritance and parent-of-origin tags, and Exomiser on the proband or family VCF. Standalone samples keep a per-sample VEP + Exomiser route.
 
 ### `Changed`
 
@@ -55,6 +49,7 @@ Family-level CNV post-processing: per-family merge and collapse (or a DRAGEN joi
 - [#13](https://github.com/Ferlab-Ste-Justine/cnv-post-processing/pull/13) `conf/modules.config`'s VEP `ext.args` no longer fails to parse under Nextflow's strict config syntax (the default from 26.04, "Variable declarations cannot be mixed with config statements"); its local variables now live inside an `ext.args` closure. Resolved args are unchanged for all three cache flavors
 - [#13](https://github.com/Ferlab-Ste-Justine/cnv-post-processing/pull/13) Depth refinement no longer skips a sample whose samplesheet `sample` isn't its VCF sample name. Each sample's depth ratios were named after the `sample` column and looked up by the VCF's column name, so such a sample was left unrefined without a warning. They're now named after the VCF sample, and `DEPTH_GENOTYPE_REFINE` stops when a VCF sample has no ratio file
 - [#13](https://github.com/Ferlab-Ste-Justine/cnv-post-processing/pull/13) A family where only some rows have a `familyPed` (or `familyPheno`) now fails the samplesheet check, as the rule (the same value on every row, or none) says. It used to pass: the family-level steps then took the value of the first row by sample name, so a family could get no slivar run and no Exomiser run depending on its sample names
+- [#15](https://github.com/Ferlab-Ste-Justine/cnv-post-processing/pull/15) BIOINFO-251: a `-stub` run no longer stops before slivar: the `FORMAT/CN` and PED-against-VCF checks, which read the family VCF's header, are skipped under `-stub`, where that VCF is a stub's empty file. `EXOMISER`'s stub now names its reports from `--output-filename`, as the real run does (`<familyId>.<proband>.exomiser.*` on a proband VCF), instead of always `<meta.id>.exomiser.*`
 
 ### `Dependencies`
 
