@@ -384,11 +384,20 @@ A few patterns and gotchas worth knowing before editing:
     (`does_parent_pass_nothing()`), even when absent from the PED or without CN: biology, not
     missing data (decided, harness X14-X16). The PARs are hard-coded GRCh38, hence the startup guard on
     `vep_genome` in `validateInputSamplesheet`; the PED sex column must be right.
-  - The file is ES5, for slivar's JS engine (duktape). Reading an attribute slivar didn't set
-    (`s.mom` on a founder, `INFO.END` on a record without one) throws there, and slivar then
-    writes the record with no tag, silently: test parents with `has_parent()` (`in`) and read the
-    CNV end from `variant.stop`. `has_cn()` tests `"CN" in s` the same way, and the workflow
-    stops before `SLIVAR_EXPR` when the family VCF declares no `FORMAT/CN` (`vcfFormatIds()`).
+  - `SLIVAR_EXPR` runs slivar-rs (`docker.io/ferlabcrsj/slivar-rs`, a Rust port of slivar,
+    installed as `slivar`; BIOINFO-274, as in snv-post-processing). It gives slivar 0.3.1's tags
+    on these rules (`docs/journal.md`). Keep the file ES5: slivar-rs's native JavaScript engine
+    refuses `let`/`const`, `try`/`catch`, `switch`, `for...in`, `this`, `new` (but `new Error`)
+    and `JSON`, and with any of them the whole run moves to its slower QuickJS engine, with only a
+    line on stderr to say so. A method the native engine lacks (e.g. `padStart`) stops the run the
+    first time a record calls it: check a new one in the image with
+    `slivar eval --js-engine native --js assets/cnv-slivar-functions.js '<expression>'`.
+    Reading an attribute slivar didn't set (`s.mom` on a founder, `INFO.END` on a record without
+    one) is an error for that sample and record, as in upstream slivar: it's logged, the record
+    is written without that tag, and the run stops when more than 20% of the variants fail after
+    the first 1,000. Test parents with `has_parent()` (`in`) and read the CNV end from
+    `variant.stop`. `has_cn()` tests `"CN" in s` the same way, and the workflow stops before
+    `SLIVAR_EXPR` when the family VCF declares no `FORMAT/CN` (`vcfFormatIds()`).
   - `TRIO_TABLE` is hand-aligned under `// prettier-ignore`; keep it aligned.
     The worked-example notes inside `cnv_moi()`, `trio_call()` and `get_trio_row()` are kept on purpose.
   - Tests: `node assets/cnv-slivar-moi-harness.js` runs every named scenario against the golden file
@@ -396,7 +405,7 @@ A few patterns and gotchas worth knowing before editing:
     200,000 random families whose fake samples throw on unset attributes like slivar's, and checks that
     `conf/modules.config` has one slivar expression per call and parent of origin. It
     regenerates `assets/moi_scenarios.md` / `.tsv` and `trio_lookup_table.tsv`, which must be
-    committed; `ci-slivar-harness.yml` checks both. The `SLIVAR_EXPR` module test runs real slivar:
+    committed; `ci-slivar-harness.yml` checks both. The `SLIVAR_EXPR` module test runs real slivar (slivar-rs):
     fixture row IDs name the harness scenario they reproduce, and `fam1_joint` covers the real
     trio's 55 chrX/chrY records. The pipeline test only reaches slivar on chr22 (VEP drops other
     chromosomes with the chr22-only test cache).

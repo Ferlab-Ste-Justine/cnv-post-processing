@@ -8,7 +8,7 @@ nextflow_process {
     tag "modules_"
     tag "slivar_expr"
 
-    // Runs real slivar with assets/cnv-slivar-functions.js and the --family-expr / --sample-expr lines from
+    // Runs real slivar (slivar-rs, the module's container) with assets/cnv-slivar-functions.js and the --family-expr / --sample-expr lines from
     // conf/modules.config, on toy, synthetic fixtures checked into ./data/ (no S3 data-test/
     // dataset needed), plus one test on the real joint trio VCF from data-test/ (fam1_joint, the
     // last one). The rules themselves are tested much more thoroughly, in plain

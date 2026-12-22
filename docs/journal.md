@@ -235,6 +235,22 @@ _Decided 2026-11-12, BIOINFO-214, from a test on 2026-11-10._
 
 **Rejected:** a carrier `GT` (`./1`) for a CN other than the expected one, as the test wrote it: on a `<DEL>` record, a parent's own CN 3 gain would read as a carrier of the loss, `FILTER_CNV_CARRIERS` would count a carrier with no `FT`, and Exomiser and Radiant would see a genotype no call of that sample supports. slivar reads `CN` only, so its calls are the same either way. Taking the ploidy from the REF block's `GT`, as the test did: the PED sex is what slivar and depth refinement use. A `FORMAT` field naming the fill that gave a CN: not needed, the file name (`cn_filled` or `refined`) gives it for the run.
 
+### slivar-rs replaces slivar
+
+_Decided 2026-12-22, BIOINFO-274._
+
+**What:** `SLIVAR_EXPR` runs [slivar-rs](https://github.com/dmorais/Slivar-rs) 0.3.0 (`docker.io/ferlabcrsj/slivar-rs:0.3.0`, built in Ferlab-Ste-Justine/nextflow-docker-images#14), a Rust port of slivar, in place of slivar 0.3.1 (`brentp/slivar:v0.3.1`), as snv-post-processing does since BIOINFO-268. No parameter brings slivar back. The rules (`assets/cnv-slivar-functions.js`) and the expressions in `conf/modules.config` are unchanged.
+
+**Why:** one slivar for both pipelines, the port the lab maintains. What made the SNV pipeline move, slivar's misreading of haploid genotypes, doesn't apply here: the CNV rules read `FORMAT/CN` and the PED sex, never `GT`.
+
+**Checked:** both images, with `SLIVAR_EXPR`'s command, on 23 family VCFs: the module test's 8 fixtures; data-test's full-genome DRAGEN joint trio (`fam1_joint`, 1,259 records, its chrX/chrY ones with the father's haploid genotypes); and the 14 full-genome slivar VCFs of the 2026-11-12 run (7 CEPH trios, joint and proband route) with slivar's tags removed, on which slivar 0.3.1 gives back the published files exactly. Of 3,927 records, 3,236 with a tag, every mode-of-inheritance and parent-of-origin tag, every other `INFO` field, `FORMAT`, the header and slivar's per-sample summary tables are the same. slivar-rs runs the rules in its native JavaScript engine (no fallback to QuickJS) and logs no error. The cases the docs describe behave as with slivar: an attribute read that isn't set is an error for that sample and record (no tag, exit 0), most records failing a sample or family expression stops the run (exit 1), and a VCF without `FORMAT/CN` gets `unknown_cn` on every record.
+
+**What changes:**
+
+- `highest_impact_order`, which slivar writes from VEP's `CSQ`, follows slivar 0.3.4's numbering: 1,151 of the 3,927 records, e.g. 67 → 69. Nothing in the pipeline reads it. Records without `CSQ` (the joint trio above) don't change at all.
+- slivar-rs no longer logs slivar's `[pedfile]` warnings when the PED doesn't match the VCF, but handles such a PED as slivar did: every tag lost when a named father isn't in the VCF, none at all when the VCF's samples aren't in the PED. `validatePedAgainstVcf` is the only check left.
+- The image is 304 MB, against 1.8 GB.
+
 ## Open questions
 
 ### A child with no call of its own: `unknown_cn`, or no MoI tag?

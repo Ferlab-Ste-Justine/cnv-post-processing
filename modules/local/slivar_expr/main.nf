@@ -2,12 +2,13 @@ process SLIVAR_EXPR {
     tag "$meta.id"
     label 'process_single'
 
-    // No official biocontainer for slivar -- brentp (its author) publishes a Docker Hub image
-    // directly, same convention as this repo's EXOMISER module for the same reason. Explicitly
-    // qualified with docker.io/ so nextflow.config's global `docker.registry = 'quay.io'` doesn't
-    // rewrite this into a quay.io reference that doesn't exist (confirmed directly -- an
-    // unqualified 'brentp/slivar:v0.3.1' resolved to quay.io/brentp/slivar:v0.3.1 and failed to pull).
-    container 'docker.io/brentp/slivar:v0.3.1'
+    // slivar-rs, the Rust port of slivar (https://github.com/dmorais/Slivar-rs), BIOINFO-274, as in
+    // snv-post-processing (BIOINFO-268). On this module's expressions it gives slivar 0.3.1's tags
+    // (docs/journal.md). Ferlab's image (Ferlab-Ste-Justine/nextflow-docker-images) installs it as
+    // `slivar` too. Pinned to a release tag; explicitly qualified with docker.io/ so
+    // nextflow.config's global `docker.registry = 'quay.io'` doesn't rewrite it into a quay.io
+    // reference that doesn't exist.
+    container 'docker.io/ferlabcrsj/slivar-rs:0.3.0'
 
     input:
     tuple val(meta), path(vcf), path(tbi), path(ped)
@@ -35,7 +36,7 @@ process SLIVAR_EXPR {
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":
-        slivar: \$(slivar 2>&1 | grep -o 'version: [^ ]*' | sed 's/version: //')
+        slivar-rs: \$(slivar --version 2>&1 | sed 's/^slivar-rs //')
     END_VERSIONS
     """
 
@@ -47,7 +48,7 @@ process SLIVAR_EXPR {
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":
-        slivar: \$(slivar 2>&1 | grep -o 'version: [^ ]*' | sed 's/version: //')
+        slivar-rs: \$(slivar --version 2>&1 | sed 's/^slivar-rs //')
     END_VERSIONS
     """
 }

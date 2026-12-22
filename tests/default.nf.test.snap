@@ -54,7 +54,7 @@
                     "pysam": "0.24.0"
                 },
                 "SLIVAR_EXPR": {
-                    "slivar": "0.3.1"
+                    "slivar-rs": "0.3.0"
                 },
                 "TABIX_TABIX": {
                     "tabix": 1.2
@@ -121,12 +121,12 @@
                 "truvari/fam1.sorted.vcf.gz.tbi"
             ],
             [
-                "fam1.NA12878.cnv.slivar.vcf.gz:md5,15fa30fd02838211b97b84829adfb7b3",
+                "fam1.NA12878.cnv.slivar.vcf.gz:md5,d4a160577ddda400c25979b14688d497",
                 "fam1.NA12878.exomiser.vcf.gz:md5,d41d8cd98f00b204e9800998ecf8427e",
                 "fam1.cn_filled.vcf.gz:md5,7b12a6caa21a7786a8524bcb41d27099",
                 "fam1.merged.vcf.gz:md5,59658f01b829e3de29069e35705d05d1",
                 "fam1.sorted.vcf.gz:md5,53bc87b6d3972fdd22b1d8dfad0eeba1",
-                "fam1_joint.cnv.slivar.vcf.gz:md5,344a0f265c86588d18156ddcbe4aca5c",
+                "fam1_joint.cnv.slivar.vcf.gz:md5,dd8b738c8e9f416fb1067d8933eb3b49",
                 "fam1_joint.exomiser.vcf.gz:md5,d41d8cd98f00b204e9800998ecf8427e",
                 "fam1_joint.sorted.vcf.gz:md5,44066ca7c5332a2cc84e9b42b405849c",
                 "ind1.NA12878_ind.exomiser.vcf.gz:md5,d41d8cd98f00b204e9800998ecf8427e",
@@ -135,11 +135,11 @@
                 "variants.ind1.NA12878_ind.cnv.vep.vcf.gz:md5,f9fc527083d7037b9b7ec2ea9de22b20"
             ]
         ],
-        "timestamp": "2026-11-12T02:46:09.739969887",
         "meta": {
-            "nf-test": "0.9.5",
+            "nf-test": "0.9.2",
             "nextflow": "24.10.5"
-        }
+        },
+        "timestamp": "2026-12-22T16:08:04.654042421"
     },
     "-profile test, edge-case families": {
         "content": [
@@ -223,7 +223,7 @@
                 "truvari/famF.sorted.vcf.gz.tbi"
             ],
             [
-                "famA.NA12878.cnv.slivar.vcf.gz:md5,15fa30fd02838211b97b84829adfb7b3",
+                "famA.NA12878.cnv.slivar.vcf.gz:md5,d4a160577ddda400c25979b14688d497",
                 "famA.NA12878.exomiser.vcf.gz:md5,d41d8cd98f00b204e9800998ecf8427e",
                 "famA.cn_filled.vcf.gz:md5,7b12a6caa21a7786a8524bcb41d27099",
                 "famA.merged.vcf.gz:md5,59658f01b829e3de29069e35705d05d1",
@@ -234,12 +234,12 @@
                 "famB.merged.vcf.gz:md5,e878fb4dac5c3fcd7647b942e97f3409",
                 "famB.sorted.vcf.gz:md5,b2e6252a78e6003a0a5a2cb0b108b23e",
                 "famD.cn_filled.vcf.gz:md5,31d1ace80b5f5c7abce8ab0c49036fbb",
-                "famD.cnv.slivar.vcf.gz:md5,9c135ed15df092388b1abc66eec1a01f",
+                "famD.cnv.slivar.vcf.gz:md5,b9dcc75f25c3611357c5db0d1dee7d83",
                 "famD.exomiser.vcf.gz:md5,d41d8cd98f00b204e9800998ecf8427e",
                 "famD.sorted.vcf.gz:md5,31d1ace80b5f5c7abce8ab0c49036fbb",
-                "famF.NA12878.cnv.slivar.vcf.gz:md5,bb7fa0e77f8a7e6d464c4a13747e86a",
+                "famF.NA12878.cnv.slivar.vcf.gz:md5,d781a3367647c8f3fe37233a66a6765",
                 "famF.NA12878.exomiser.vcf.gz:md5,d41d8cd98f00b204e9800998ecf8427e",
-                "famF.NA12878_sib.cnv.slivar.vcf.gz:md5,bb7fa0e77f8a7e6d464c4a13747e86a",
+                "famF.NA12878_sib.cnv.slivar.vcf.gz:md5,d781a3367647c8f3fe37233a66a6765",
                 "famF.cn_filled.vcf.gz:md5,ab99d229722d0d4bd168899487a26988",
                 "famF.merged.vcf.gz:md5,daeb82bf5b14104c2172bbf43f86ef01",
                 "famF.sorted.vcf.gz:md5,afdb0af7b0a18ca799d579c59c32ba9f",
@@ -250,10 +250,10 @@
                 "variants.famF.NA12878_sib.cnv.vep.vcf.gz:md5,c1991152b5a6acd37edbc0d0405deb0b"
             ]
         ],
-        "timestamp": "2026-11-12T02:48:42.047498045",
         "meta": {
-            "nf-test": "0.9.5",
+            "nf-test": "0.9.2",
             "nextflow": "24.10.5"
-        }
+        },
+        "timestamp": "2026-12-22T16:10:30.542947373"
     }
 }
