@@ -8,13 +8,14 @@ keywords:
   - slivar
   - mode-of-inheritance
 tools:
-  - "slivar":
-      description: "Variant expressions, annotation, and filtering"
-      homepage: "https://github.com/brentp/slivar"
-      documentation: "https://github.com/brentp/slivar/wiki"
-      tool_dev_url: "https://github.com/brentp/slivar"
+  - "slivar-rs":
+      description: "Rust port of slivar: variant expressions, annotation, and filtering"
+      homepage: "https://github.com/dmorais/Slivar-rs"
+      documentation: "https://github.com/dmorais/Slivar-rs/blob/main/README.md"
+      tool_dev_url: "https://github.com/dmorais/Slivar-rs"
+      doi: "10.1038/s41525-021-00227-3"
       licence: ["MIT"]
-      identifier: biotools:slivar
+      identifier: ""
 
 input:
   - - meta:

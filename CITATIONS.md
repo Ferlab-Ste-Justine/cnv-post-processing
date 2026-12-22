@@ -30,7 +30,7 @@
 
 > Smedley D, Jacobsen JO, Jäger M, Köhler S, Holtgrewe M et al., Next-generation diagnostics and disease-gene discovery with the Exomiser. Nature protocols 2015;10;12;2004-15. doi: 10.1038/nprot.2015.124. PubMed PMID: 26562621
 
-- [slivar](https://github.com/brentp/slivar)
+- [slivar](https://github.com/brentp/slivar), run as [slivar-rs](https://github.com/dmorais/Slivar-rs), its Rust port
 
 > Pedersen BS, Brown JM, Dashnow H, Xiao C, Kesharwani AK, Byrska-Bishop M, Belyeu J, Tejomurtula A, Winder A, Miller A, Zwierstra M, Bento G, Yang X, Wetterstrand K, Karolchik D, Green RC, Pastinen T, Quinlan AR. Effective variant filtering and expected candidate variant yield in studies of rare human disease. NPJ Genom Med. 2021 Jul 15;6(1):60. doi: 10.1038/s41525-021-00227-3. PubMed PMID: 34267211.
 

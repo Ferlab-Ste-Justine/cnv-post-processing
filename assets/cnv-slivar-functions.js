@@ -1,4 +1,4 @@
-// cnv-slivar-functions.js  (ES5 for slivar's duktape)
+// cnv-slivar-functions.js  (ES5, for slivar-rs's native JavaScript engine: see CLAUDE.md)
 //
 // Table-driven CNV mode-of-inheritance and parent-of-origin rules for SLIVAR_EXPR.
 // The inheritance logic lives in one table you can read top-to-bottom:
