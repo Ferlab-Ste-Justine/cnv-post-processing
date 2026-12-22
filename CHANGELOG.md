@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### `Changed`
 
-- BIOINFO-274: The slivar step (`SLIVAR_EXPR`) runs [slivar-rs](https://github.com/dmorais/Slivar-rs) 0.3.0 (`ferlabcrsj/slivar-rs:0.3.0`), a Rust port of slivar, in place of slivar 0.3.1 (`brentp/slivar:v0.3.1`), as snv-post-processing does. The rules and expressions are unchanged, and so are the tags: on the test fixtures, the full-genome DRAGEN joint trio and the 14 full-genome family VCFs of 7 trios (3,927 records), every mode-of-inheritance and parent-of-origin tag, `FORMAT` field and header line is the same as with slivar 0.3.1 (see `docs/journal.md`). In `slivar/`, `highest_impact_order`, which slivar adds from VEP's `CSQ`, now follows slivar 0.3.4's numbering; nothing in the pipeline reads it. The software versions list `slivar-rs` in place of `slivar`.
+- [#17](https://github.com/Ferlab-Ste-Justine/cnv-post-processing/pull/17) BIOINFO-274: The slivar step (`SLIVAR_EXPR`) runs [slivar-rs](https://github.com/dmorais/Slivar-rs) 0.3.0 (`ferlabcrsj/slivar-rs:0.3.0`), a Rust port of slivar, in place of slivar 0.3.1 (`brentp/slivar:v0.3.1`), as snv-post-processing does. The rules and expressions are unchanged, and so are the tags: on the test fixtures, the full-genome DRAGEN joint trio and the 14 full-genome family VCFs of 7 trios (3,927 records), every mode-of-inheritance and parent-of-origin tag, `FORMAT` field and header line is the same as with slivar 0.3.1 (see `docs/journal.md`). In `slivar/`, `highest_impact_order`, which slivar adds from VEP's `CSQ`, now follows slivar 0.3.4's numbering; nothing in the pipeline reads it. The software versions list `slivar-rs` in place of `slivar`.
 
 ## v2.0.0 - 2026-11-30
 
