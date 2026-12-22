@@ -348,9 +348,3 @@ _Noted 2026-09-28, BIOINFO-214._
 2. Set Settings → General → Pull Requests → "Default commit message" for squash merging to "Pull request title" (or "Pull request title and commit details"), so the checked title is what lands on `main`.
 3. In the `main` branch protection rule, replace the required check `Commit Lint Check` with `PR Title Lint Check`.
 4. Then delete `.github/workflows/commit_lint.yml`, and update `CLAUDE.md` and this entry.
-
-### Say what a VCF without FORMAT/CN gets from slivar
-
-_Noted 2026-12-22, BIOINFO-274._
-
-The error the workflow stops on when a family VCF declares no `FORMAT/CN` (`workflows/cnv_post_processing.nf`), and the comment on `vcfFormatIds()`, say slivar would then write every record with no tag. Since `has_cn()` tests `"CN" in s` (review v2 R3), slivar 0.3.1 and slivar-rs both tag every record `unknown_cn` instead (checked on the `famA` fixture without `FORMAT/CN`). The check is still right; only the wording is out of date.

@@ -278,8 +278,7 @@ def vcfSampleNames(vcf) {
 }
 
 // FORMAT IDs the VCF header declares (bgzipped or plain), e.g. ['GT', 'CN']. The workflow checks
-// for CN before SLIVAR_EXPR: with no FORMAT/CN, reading it throws in slivar's JavaScript, and
-// slivar writes every record untagged rather than failing.
+// for CN before SLIVAR_EXPR: the slivar rules read copy number from FORMAT/CN only.
 def vcfFormatIds(vcf) {
     def input = vcf.toString().endsWith('.gz') ? new java.util.zip.GZIPInputStream(vcf.newInputStream()) : vcf.newInputStream()
     return input.withReader { reader ->
